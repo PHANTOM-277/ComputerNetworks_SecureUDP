@@ -1,0 +1,35 @@
+import socket
+import threading
+
+HOST = '127.0.0.1'#address of server
+PORT = 5051 #port of server
+UDP_PORT = 5002
+UDP_PORT_STR = f"{UDP_PORT}"
+
+def send_datagram(server_udp_port, msg):
+    client_udp_socket.sendto(msg.encode(), (HOST, server_udp_port))
+
+client_udp_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+client_udp_socket.bind((HOST,UDP_PORT))
+client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+client_socket.connect((HOST,PORT))
+data = client_socket.recv(1024)
+print(f"Server sent UDP Socket's port : {data}")
+if not data:   # empty bytes → server disconnected
+    print("Server closed the connection")
+else:
+    #use this `port` given by server , send datagrams to it via udp
+    server_udp_port = int(data.decode()) # first decode it
+    #now send the client udp port to server tcp 
+    client_socket.sendall(UDP_PORT_STR.encode())
+    print(f"Sent our udp port {UDP_PORT} to server")
+    while True:
+        msg = input("Enter message to send to server : ")
+        th = threading.Thread(target=send_datagram, args=(server_udp_port, msg))
+        th.start()
+        user_exit = int(input('Enter 1 to exit, anything else to send Hello to server : '))
+        if(user_exit == 1):
+            break
+    client_socket.close()
+    client_udp_socket.close()
+

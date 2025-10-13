@@ -2,7 +2,7 @@ import socket
 import threading
 
 HOST = '127.0.0.1'
-PORT_TCP = 5051
+PORT_TCP = 5000
 PORT_UDP = 5001
 
 connected_clients = []

@@ -1,9 +1,14 @@
 import socket
 import threading
+import argparse
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--portUDP', '-u', type=int, required=True)
+args = parser.parse_args()
 
 HOST = '127.0.0.1'#address of server
-PORT = 5051 #port of server
-UDP_PORT = 5002
+PORT = 5000 #tcp port of server
+UDP_PORT = args.portUDP
 UDP_PORT_STR = f"{UDP_PORT}"
 
 def send_datagram(server_udp_port, msg):
@@ -27,7 +32,7 @@ else:
         msg = input("Enter message to send to server : ")
         th = threading.Thread(target=send_datagram, args=(server_udp_port, msg))
         th.start()
-        user_exit = int(input('Enter 1 to exit, anything else to send Hello to server : '))
+        user_exit = int(input('Enter 1 to exit, anything else to continue: '))
         if(user_exit == 1):
             break
     client_socket.close()

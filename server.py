@@ -60,6 +60,8 @@ def handle_client(conn,addr):
     client_udp_port = int(data.decode())
     print(f"Received {addr}'s UDP port : {client_udp_port}")
     use_lock(1,(addr[0],client_udp_port))
+    conn.sendall('ok'.encode())
+    print(f"[Handshake Complete] Sent ok message to {addr}")
     while True:
         data = conn.recv(1024)
         if not data:

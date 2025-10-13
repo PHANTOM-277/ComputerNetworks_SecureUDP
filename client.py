@@ -32,22 +32,27 @@ else:
     #now send the client udp port to server tcp 
     client_socket.sendall(UDP_PORT_STR.encode())
     print(f"Sent our udp port {UDP_PORT} to server")
-    while True:
-        msg = input("Enter message to send to server : ")
-        th = threading.Thread(target=send_datagram, args=(server_udp_port, msg))
-        th.start()
-        data,addr = client_udp_socket.recvfrom(1024)
-        if not data:
-            print('No echo received')
-        else:
-            if addr[1] == server_udp_port:
-                print(f'Server Echoes : {data.decode()}')
+    ok_msg = client_socket.recv(1024)
+    if(ok_msg.decode() == 'ok'):
+        print("[Handshake Successfull]")
+        while True:
+            msg = input("Enter message to send to server : ")
+            th = threading.Thread(target=send_datagram, args=(server_udp_port, msg))
+            th.start()
+            data,addr = client_udp_socket.recvfrom(1024)
+            if not data:
+                print('No echo received')
             else:
-                print(f'Received data not from server : {data.decode()}')
-        
-        user_exit = int(input('Enter 1 to exit, anything else to continue: '))
-        if(user_exit == 1):
-            break
+                if addr[1] == server_udp_port:
+                    print(f'Server Echoes : {data.decode()}')
+                else:
+                    print(f'Received data not from server : {data.decode()}')
+            
+            user_exit = int(input('Enter 1 to exit, anything else to continue: '))
+            if(user_exit == 1):
+                break
+    else:
+        print('Handshake error.')
     client_socket.close()
     client_udp_socket.close()
 

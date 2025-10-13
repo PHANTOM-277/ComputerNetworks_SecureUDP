@@ -44,6 +44,7 @@ def udp_server():
         client_exists = use_lock(2,addr)
         if(client_exists):
             print(f"Verified client [{addr}] : {data.decode()}")
+            server_udp_socket.sendto(data,addr)
         else:
             print(f"Unverified client [{addr}] : {data.decode()}")
 

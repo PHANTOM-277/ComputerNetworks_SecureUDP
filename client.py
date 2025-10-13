@@ -36,6 +36,15 @@ else:
         msg = input("Enter message to send to server : ")
         th = threading.Thread(target=send_datagram, args=(server_udp_port, msg))
         th.start()
+        data,addr = client_udp_socket.recvfrom(1024)
+        if not data:
+            print('No echo received')
+        else:
+            if addr[1] == server_udp_port:
+                print(f'Server Echoes : {data.decode()}')
+            else:
+                print(f'Received data not from server : {data.decode()}')
+        
         user_exit = int(input('Enter 1 to exit, anything else to continue: '))
         if(user_exit == 1):
             break

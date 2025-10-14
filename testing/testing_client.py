@@ -23,12 +23,14 @@ def send_datagram(client_udp_socket,server_udp_port, msg):
     client_udp_socket.sendto(msg.encode(), (HOST, server_udp_port))
 
 def start_connection(message,client_u_port, client_t_port):
-    start = time.time() # get time just before starting
     UDP_PORT = client_u_port
     UDP_PORT_STR = f"{UDP_PORT}"
     CLIENT_TCP_PORT = client_t_port
     CLIENT_TCP_PORT_STR = f"{CLIENT_TCP_PORT}"
     #define client udp port
+
+    #start time
+    start = time.time() # get time just before starting
     client_udp_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     client_udp_socket.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 65536)
     client_udp_socket.bind((HOST,UDP_PORT))
@@ -50,7 +52,7 @@ def start_connection(message,client_u_port, client_t_port):
         ok_msg = client_socket.recv(1024)
         if(ok_msg.decode() == 'ok'):
             print('Server responds with handshake ok')
-            for i in range(0,10):
+            for i in range(0,50):
                 send_datagram(client_udp_socket,server_udp_port,message)
                 data,addr = client_udp_socket.recvfrom(65536)
                 if not data:
@@ -76,11 +78,10 @@ def start():
     client_tcp_port = args.portTCP
     for i,message in enumerate(messages):
         sum = 0
-        time.sleep(2)
         for j in range(0,5):
             sum += start_connection(message, client_udp_port+offset, client_tcp_port+offset)
             offset += 1
-            time.sleep(3) 
+            time.sleep(1) 
         rtt.append(sum/5)
 
     print(rtt)

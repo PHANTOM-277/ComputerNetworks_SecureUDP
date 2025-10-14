@@ -18,6 +18,7 @@ def send_datagram(server_udp_port, msg):
     client_udp_socket.sendto(msg.encode(), (HOST, server_udp_port))
 
 client_udp_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+client_udp_socket.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 65536)
 client_udp_socket.bind((HOST,UDP_PORT))
 client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 client_socket.bind((HOST,CLIENT_TCP_PORT))

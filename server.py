@@ -16,6 +16,7 @@ server_udp_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 print("[Initializing] Binding Socket")
 server_socket.bind((HOST,PORT_TCP))
 server_udp_socket.bind((HOST,PORT_UDP))
+server_udp_socket.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 65536)
 
 def use_lock(use_code , addr):
     #use_code : 1 to add addr to the list , 2 to check if addr exists in the list
